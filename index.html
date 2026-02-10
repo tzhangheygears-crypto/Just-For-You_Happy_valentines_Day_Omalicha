@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You Tonia Udobi ❤️</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(180deg, #ffdde1, #ee9ca7);
+  color: white;
+  overflow-x: hidden;
+}
+
+/* ===== Password Screen ===== */
+#lockScreen {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(180deg, #ff9a9e, #fad0c4);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  text-align: center;
+}
+
+#lockScreen h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3rem;
+}
+
+#lockScreen input {
+  padding: 12px;
+  border-radius: 25px;
+  border: none;
+  outline: none;
+  margin-top: 15px;
+  text-align: center;
+  font-size: 1rem;
+}
+
+#lockScreen button {
+  margin-top: 15px;
+  padding: 10px 25px;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  background: #fff;
+  color: #ee6c8a;
+}
+
+/* ===== Main Content ===== */
+#content {
+  display: none;
+  text-align: center;
+  padding-bottom: 50px;
+}
+
+h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3.5rem;
+  margin-top: 30px;
+}
+
+.message {
+  max-width: 650px;
+  margin: 20px auto;
+  padding: 0 20px;
+  font-size: 1.1rem;
+}
+
+/* Slideshow */
+.slideshow {
+  width: min(320px, 90vw);
+  height: 420px;
+  margin: 30px auto;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  position: relative;
+}
+
+.slideshow img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+.slideshow img.active {
+  opacity: 1;
+}
+
+/* Hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: floatUp 8s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+}
+
+footer {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.8rem;
+  margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔐 Password Screen -->
+<div id="lockScreen">
+  <h1>Just For You🌹- Angel Eyes💕</h1>
+  <p>Enter your nickname i call you</p>
+  <input type="password" id="password" placeholder="❤️">
+  <button onclick="unlock()">Enter</button>
+</div>
+
+<!-- 💖 Main Content -->
+<div id="content">
+
+  <h2>Omalicha 🌹🌹</h2>
+
+  <div class="message">
+    Wishing you a lovely Valentine’s Day 🌹🌹🌹
+	Things may be different between us, but my respect and admiration for you never changed.
+	You’re a wonderful person, and you deserve to feel appreciated today and always.
+	I was going to play it cool… but you’re too fine for that 😉✨
+  </div>
+
+  <div class="slideshow">
+    <img src="pic1.jpg" class="active">
+    <img src="pic2.jpg">
+    <img src="pic3.jpg">
+    <img src="pic4.jpg">
+    <img src="pic5.jpg">
+	<img src="pic6.jpg">
+    <img src="pic7.jpg">
+	<img src="pic8.jpg">
+    <img src="pic9.jpg">
+  </div>
+
+  <audio id="music" loop>
+    <source src="James_Blunt_-_Your_beautiful.mp3" type="audio/mpeg">
+  </audio>
+
+  <footer>
+    chino 💖
+  </footer>
+</div>
+
+<script>
+/* 🔐 Password Logic */
+const correctPassword = "omalicha"; // CHANGE THIS
+
+function unlock() {
+  const input = document.getElementById("password").value;
+  if (input === correctPassword) {
+    document.getElementById("lockScreen").style.display = "none";
+    document.getElementById("content").style.display = "block";
+    document.getElementById("music").play();
+    startHearts();
+  } else {
+    alert("Wrong password 💔");
+  }
+}
+
+/* 🖼️ Slideshow */
+const slides = document.querySelectorAll(".slideshow img");
+let current = 0;
+
+setInterval(() => {
+  slides[current].classList.remove("active");
+  current = (current + 1) % slides.length;
+  slides[current].classList.add("active");
+}, 4000);
+
+/* 💕 Floating Hearts */
+function startHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+  }, 500);
+}
+</script>
+
+</body>
+</html>
